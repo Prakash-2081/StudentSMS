@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/StudentProject/" />
+  <Folder Name="/StudentProject/Database/">
+    <Project Path="StudentDB/StudentDB.csproj" />
+  </Folder>
+  <Folder Name="/StudentProject/Services/">
+    <Project Path="StudentService/StudentService.csproj" />
+  </Folder>
+  <Folder Name="/StudentProject/StudentWebAPI/">
+    <Project Path="StudentAPI/StudentAPI.csproj" />
+  </Folder>
+</Solution>
