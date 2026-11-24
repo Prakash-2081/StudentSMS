@@ -1,12 +1,15 @@
 <Solution>
   <Folder Name="/StudentProject/" />
-  <Folder Name="/StudentProject/Database/">
-    <Project Path="StudentDB/StudentDB.csproj" />
+  <Folder Name="/StudentProject/Student.API/">
+    <Project Path="StudentManagementSystem/StudentAPI/StudentAPI.csproj" />
   </Folder>
-  <Folder Name="/StudentProject/Services/">
-    <Project Path="StudentService/StudentService.csproj" />
+  <Folder Name="/StudentProject/Student.Application/">
+    <Project Path="StudentManagementSystem/Application/Application.csproj" />
   </Folder>
-  <Folder Name="/StudentProject/StudentWebAPI/">
-    <Project Path="StudentAPI/StudentAPI.csproj" />
+  <Folder Name="/StudentProject/Student.Domain/">
+    <Project Path="StudentManagementSystem/Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/StudentProject/Student.Infrastructure/">
+    <Project Path="StudentManagementSystem/Infrastructure/Infrastructure.csproj" />
   </Folder>
 </Solution>
