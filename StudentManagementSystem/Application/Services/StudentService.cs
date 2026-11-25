@@ -32,11 +32,11 @@ namespace Application.Services
             var studententities=await _studentRespository.GetAllAsync();
             var students = studententities.Select(x => new StudentReadDTO
             {
-                Name = x.Name,
-                Dob = x.Dob.ToString("yyyy-MM-dd"),
-                TotalPresent = x.TotalPresent.ToString(),
-                CreatedDate = x.CreatedDate.ToString("yyyy-MM-dd HH:mm tt"),
-                ModifiedDate = x.ModifiedDate?.ToString("yyyy-MM-dd HH:mm tt"),
+                Name = x.Name ?? "-",
+                Dob = x.Dob.ToString("yyyy-MM-dd") ?? "-",
+                TotalPresent = x.TotalPresent.ToString() ?? "-",
+                CreatedDate = x.CreatedDate.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
+                ModifiedDate = x.ModifiedDate?.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
             }).ToList();
 
             return students;
