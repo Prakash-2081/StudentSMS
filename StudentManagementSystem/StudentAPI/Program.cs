@@ -15,7 +15,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
+Console.WriteLine(connectionString);
 builder.Services.AddDbContext<ApplicationDbContext>(x=>x.UseSqlServer(connectionString));
 builder.Services.AddScoped<IStudentRespository, StudentRepository>();
 builder.Services.AddScoped<IStudentService, StudentService>();
