@@ -1,3 +1,4 @@
+using Application.DTOS.Practice;
 using Application.Interfaces.Student;
 using Application.IRepositories;
 using Application.IRepositories.Common;
@@ -30,7 +31,7 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(
             "http://127.0.0.1:5500",
-            "http://localhost:5052"
+            "http://localhost:5173"
         )
         .AllowAnyHeader()
         .AllowAnyMethod();
@@ -38,7 +39,7 @@ builder.Services.AddCors(options =>
 });
 
 
-var app = builder.Build();
+var app = builder.Build(); 
 
 if (app.Environment.IsDevelopment())
 {
