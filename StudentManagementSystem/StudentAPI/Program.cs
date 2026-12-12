@@ -38,6 +38,11 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddStackExchangeRedisCache(x =>
+{
+    x.Configuration = builder.Configuration.GetConnectionString("Redis");
+    x.InstanceName = "Redist_Test_Prakash";
+});
 
 var app = builder.Build(); 
 
