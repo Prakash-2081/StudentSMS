@@ -2,7 +2,7 @@ using Application.DTOS.Practice;
 using Application.Interfaces.Student;
 using Application.IRepositories;
 using Application.IRepositories.Common;
-using Application.Services;
+using Application.Services.Implementation;
 using Infrastructure.Data;
 using Infrastructure.Repositories;
 using Infrastructure.Repositories.Common;

@@ -1,4 +1,5 @@
-﻿using Application.Interfaces.Student;
+﻿using Application.DTOS.Student;
+using Application.Interfaces.Student;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,6 +21,19 @@ namespace StudentAPI.Controllers
             {
                 var result = await _StudentService.GetAllStudentAsync();
                 return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+        [HttpPost]
+        public async Task<ActionResult> CreateStudents(StudentCreateDTO dto)
+        {
+            try
+            {
+                var result = await _StudentService.CreateStudentAsync(dto);
+                return Created();
             }
             catch (Exception ex)
             {
