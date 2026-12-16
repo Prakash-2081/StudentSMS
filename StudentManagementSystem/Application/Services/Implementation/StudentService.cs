@@ -5,6 +5,7 @@ using Application.Services.Common;
 using Application.Services.Utilities;
 using Domain.Entities.Student;
 using Microsoft.Extensions.Caching.Distributed;
+using System.Text.Json;
 
 namespace Application.Services.Implementation
 {
@@ -59,20 +60,89 @@ namespace Application.Services.Implementation
                 return ApiResponseConverter.SetFailed("An Error occured while updating.");
             }
         }
-
-        public async Task<IEnumerable<StudentReadDTO>> GetAllStudentAsync()
+        public async Task<ApiResponse<StudentReadDTO>> GetAllStudentAsync()
         {
-            var studententities=await _studentRespository.GetAllAsync();
-            var students = studententities.Select(x => new StudentReadDTO
+            try
             {
-                Name = x.Name ?? "-",
-                Dob = x.Dob.ToString("yyyy-MM-dd") ?? "-",
-                TotalPresent = x.TotalPresent.ToString() ?? "-",
-                CreatedDate = x.CreatedDate.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
-                ModifiedDate = x.ModifiedDate?.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
-            }).ToList();
+                const string cacheKey = "students:all";
+                // 1. Check Redis first
+                var cachedData = await _cache.GetStringAsync(cacheKey);
 
-            return students;
+                if (cachedData != null)
+                {
+                    var cachedStudents =
+                        JsonSerializer.Deserialize<List<StudentReadDTO>>(cachedData);
+
+                    return ApiResponseConverter.SetSuccess(cachedStudents!);
+                }
+
+                var studententities = await _studentRespository.GetAllAsync();
+
+                var students = studententities.Select(x => new StudentReadDTO
+                {
+                    Name = x.Name ?? "-",
+                    Dob = x.Dob.ToString("yyyy-MM-dd") ?? "-",
+                    TotalPresent = x.TotalPresent.ToString() ?? "-",
+                    CreatedDate = x.CreatedDate.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
+                    ModifiedDate = x.ModifiedDate?.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
+                }).ToList();
+
+                await _cache.SetStringAsync(
+                 cacheKey,
+                 JsonSerializer.Serialize(students),
+                 new DistributedCacheEntryOptions
+                 {
+                     AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
+                 });
+
+                return ApiResponseConverter.SetSuccess(students);
+            }
+            catch (Exception ex)
+            {
+                return ApiResponseConverter.SetFailed<StudentReadDTO>(ex.Message);
+            }
+
+        }
+        public async Task<ApiResponse<StudentReadDTO>> GetStudentByIdAsync(Guid id)
+        {
+            try
+            {
+                var studententities=await _studentRespository.GetByIdAsync(id);
+                var students = new StudentReadDTO
+                {
+                    Name = studententities.Name ?? "-",
+                    Dob = studententities.Dob.ToString("yyyy-MM-dd") ?? "-",
+                    TotalPresent = studententities.TotalPresent.ToString() ?? "-",
+                    CreatedDate = studententities.CreatedDate.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
+                    ModifiedDate = studententities.ModifiedDate?.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
+                };
+                return ApiResponseConverter.SetSuccess(students);
+            }
+            catch(Exception ex)
+            {
+                return ApiResponseConverter.SetFailed<StudentReadDTO>(ex.Message);
+            }
+        }
+        public async Task<ApiResponse> DeleteStudentAsync(Guid id)
+        {
+            try
+            {
+                if (id==Guid.Empty)
+                {
+                    return ApiResponseConverter.SetFailed($"Id cannot be null");
+                }
+                var deleteStudent=await _studentRespository.DeleteAsync(id);
+
+                if (!deleteStudent)
+                {
+                    return ApiResponseConverter.SetFailed($"Student with {id} not exist");
+                }
+                return ApiResponseConverter.SetSuccess($"Student with {id} deleted Successfully");
+            }
+            catch (Exception ex)
+            {
+                return ApiResponseConverter.SetFailed(ex.Message);
+            }
         }
     }
 }
