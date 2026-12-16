@@ -12,4 +12,7 @@
   <Folder Name="/StudentProject/Student.Infrastructure/">
     <Project Path="StudentManagementSystem/Infrastructure/Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/StudentProject/XUnitTesting/">
+    <Project Path="StudentManagementSystem/StudentAPI.Testing/StudentAPI.Testing.csproj" Id="5956a342-39f0-4223-9a90-c49a5c135d34" />
+  </Folder>
 </Solution>

@@ -14,31 +14,31 @@ namespace StudentAPI.Controllers
             _StudentService = StudentService;
         }
         [HttpGet]
-        public async Task<ActionResult> GetAllStudents()
+        public async Task<ActionResult> GetAllStudentsAsync()
         {
             var result = await _StudentService.GetAllStudentAsync();
             return Ok(result);
         }
         [HttpGet("{id}")]
-        public async Task<ActionResult> GetStudentById(Guid id)
+        public async Task<ActionResult> GetStudentByIdAsync(Guid id)
         {
           var result = await _StudentService.GetStudentByIdAsync(id);
           return Ok(result);
         }
         [HttpPost]
-        public async Task<ActionResult> CreateStudents(StudentCreateDTO dto)
+        public async Task<ActionResult> CreateStudentAsync(StudentCreateDTO dto)
         {
            var result = await _StudentService.CreateStudentAsync(dto);
             return Created();
         }
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateStudents(StudentUpdateDTO dto)
+        public async Task<IActionResult> UpdateStudentAsync(StudentUpdateDTO dto)
         {
            var result = await _StudentService.UpdateStudentAsync(dto);
            return NoContent();
         }
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteStudents(Guid id)
+        public async Task<IActionResult> DeleteStudentAsync(Guid id)
         {
            var result = await _StudentService.DeleteStudentAsync(id);
            return Ok(result);
