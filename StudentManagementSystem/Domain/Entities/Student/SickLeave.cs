@@ -1,4 +1,5 @@
 ﻿using Domain.Entities.Common;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Entities.Student
 {
@@ -10,7 +11,11 @@ namespace Domain.Entities.Student
         public DateOnly StartDate { get; set; }
         public DateOnly EndDate { get; set; }
         public string Reason { get; set; }
-        public Status Status { get; set; }
+        public ApproveStatus Status { get; set; }
+
+        [ForeignKey(nameof(StudentId))]
+        public StudentDetail StudentDetail { get; set; }
+        public Guid StudentId { get; set; }
 
     }
 }

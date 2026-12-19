@@ -1,6 +1,6 @@
 ﻿namespace Domain.Entities.Common
 {
-    public enum Status
+    public enum ApproveStatus
     {
         Pending,
         Approved,

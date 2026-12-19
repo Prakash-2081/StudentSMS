@@ -11,9 +11,11 @@ namespace Domain.Entities.Student
         public DateOnly Dob {  get; set; }
         public int TotalPresent { get; set; }
 
-        [ForeignKey(nameof(Grade))]
+        [ForeignKey(nameof(GradeId))]
         public Grade Grade { get; set; }
         public int GradeId { get; set; }
+
         public ICollection<Hobby> Hobbies { get; set; }
+        public ICollection<SickLeave> SickLeaves { get; set; }
     }
 }

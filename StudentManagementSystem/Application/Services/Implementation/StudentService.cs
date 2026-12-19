@@ -1,6 +1,6 @@
 ﻿using Application.DTOS.Student;
 using Application.Interfaces.Student;
-using Application.IRepositories;
+using Application.IRepositories.Student;
 using Application.Services.Common;
 using Application.Services.Utilities;
 using Domain.Entities.Student;

@@ -3,7 +3,7 @@
     public class LeavePeriodSetting
     {
         public const string SectionName = "LeavePeriodSetting";
-        public TimeOnly EarliestAllowedTime { get; set; }
-        public TimeOnly LatestAllowedTime { get; set; }
+        public TimeSpan EarliestAllowedTime { get; set; }
+        public TimeSpan LatestAllowedTime { get; set; }
     }
 }

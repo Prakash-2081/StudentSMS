@@ -1,9 +1,9 @@
-﻿using Application.IRepositories;
+﻿using Application.IRepositories.Student;
 using Domain.Entities.Student;
 using Infrastructure.Data;
 using Infrastructure.Repositories.Common;
 
-namespace Infrastructure.Repositories
+namespace Infrastructure.Repositories.Student
 {
     public class StudentRepository : Repository<StudentDetail>,IStudentRespository
     {

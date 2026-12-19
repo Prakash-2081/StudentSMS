@@ -1,6 +1,6 @@
 ﻿namespace Domain.Entities.Common
 {
-    public class BaseEntity
+    public abstract class BaseEntity
     {
         public bool IsDeleted { get; set; }
         public bool IsActice { get; set; }
