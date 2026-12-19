@@ -24,7 +24,7 @@ namespace Application.Services.Implementation
         {
             try
             {
-                var students = new StudentDetails
+                var students = new StudentDetail
                 {
                     Name = dto.Name,
                     Dob = dto.Dob,

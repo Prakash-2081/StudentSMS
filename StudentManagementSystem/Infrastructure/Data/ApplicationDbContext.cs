@@ -9,6 +9,6 @@ namespace Infrastructure.Data
         {
             
         }
-        public DbSet<StudentDetails> StudentDetails { get; set; }
+        public DbSet<StudentDetail> StudentDetails { get; set; }
     }
 }

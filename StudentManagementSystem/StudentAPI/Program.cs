@@ -1,11 +1,9 @@
-using Application.DTOS.Practice;
 using Application.Interfaces.Student;
 using Application.IRepositories;
-using Application.IRepositories.Common;
 using Application.Services.Implementation;
+using Domain.Entities.Common.Settings;
 using Infrastructure.Data;
 using Infrastructure.Repositories;
-using Infrastructure.Repositories.Common;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +14,8 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-Console.WriteLine(connectionString);
+var leavePeriodSetting = builder.Configuration.GetSection(LeavePeriodSetting.SectionName);
+builder.Services.Configure<LeavePeriodSetting>(leavePeriodSetting);
 builder.Services.AddDbContext<ApplicationDbContext>(x=>x.UseSqlServer(connectionString));
 builder.Services.AddScoped<IStudentRespository, StudentRepository>();
 builder.Services.AddScoped<IStudentService, StudentService>();

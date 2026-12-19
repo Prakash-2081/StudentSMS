@@ -5,7 +5,7 @@ using Infrastructure.Repositories.Common;
 
 namespace Infrastructure.Repositories
 {
-    public class StudentRepository : Repository<StudentDetails>,IStudentRespository
+    public class StudentRepository : Repository<StudentDetail>,IStudentRespository
     {
         public readonly ApplicationDbContext _context;
         public StudentRepository(ApplicationDbContext context): base(context)
