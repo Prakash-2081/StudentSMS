@@ -1,6 +1,6 @@
 ﻿using Application.DTOS.Student;
 using Application.Interfaces.Student;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace StudentAPI.Controllers
@@ -17,28 +17,36 @@ namespace StudentAPI.Controllers
         [HttpGet]
         public async Task<ActionResult> GetAllStudents()
         {
-            try
+            var result = await _StudentService.GetAllStudentAsync();
+            return Ok(result);
+        }
+        [HttpGet("{id}")]
+        public async Task<ActionResult> GetStudentById(Guid id)
+        {
+          var result = await _StudentService.GetStudentByIdAsync(id);
+            if(result == null)
             {
-                var result = await _StudentService.GetAllStudentAsync();
-                return Ok(result);
+                return NotFound();
             }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
+          return Ok(result);
         }
         [HttpPost]
-        public async Task<ActionResult> CreateStudents(StudentCreateDTO dto)
+        public async Task<ActionResult> CreateStudent(StudentCreateDTO dto)
         {
-            try
-            {
-                var result = await _StudentService.CreateStudentAsync(dto);
-                return Created();
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
+           var result = await _StudentService.CreateStudentAsync(dto);
+            return Created();
+        }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateStudent(StudentUpdateDTO dto)
+        {
+           var result = await _StudentService.UpdateStudentAsync(dto);
+           return NoContent();
+        }
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteStudent(Guid id)
+        {
+           var result = await _StudentService.DeleteStudentAsync(id);
+           return NoContent();
         }
     }
 }

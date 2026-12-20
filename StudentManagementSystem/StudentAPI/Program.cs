@@ -1,12 +1,6 @@
-using Application.DTOS.Practice;
-using Application.Interfaces.Student;
-using Application.IRepositories;
-using Application.IRepositories.Common;
-using Application.Services.Implementation;
-using Infrastructure.Data;
-using Infrastructure.Repositories;
-using Infrastructure.Repositories.Common;
-using Microsoft.EntityFrameworkCore;
+using Application.Extensions.Student;
+using Infrastructure.Extensions.Student;
+using StudentAPI.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,34 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-Console.WriteLine(connectionString);
-builder.Services.AddDbContext<ApplicationDbContext>(x=>x.UseSqlServer(connectionString));
-builder.Services.AddScoped<IStudentRespository, StudentRepository>();
-builder.Services.AddScoped<IStudentService, StudentService>();
-
+builder.Services.AddStudentDataConfiguration(builder.Configuration);
+builder.Services.AddStudentServiceConfiguration();
+builder.Services.AddPresentation(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowFrontend", policy =>
-    {
-        policy.WithOrigins(
-            "http://127.0.0.1:5500",
-            "http://localhost:5173"
-        )
-        .AllowAnyHeader()
-        .AllowAnyMethod();
-    });
-});
-
-builder.Services.AddStackExchangeRedisCache(x =>
-{
-    x.Configuration = builder.Configuration.GetConnectionString("Redis");
-    x.InstanceName = "Redist_Test_Prakash";
-});
 
 var app = builder.Build(); 
 
