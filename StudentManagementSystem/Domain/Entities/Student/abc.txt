@@ -1,0 +1,46 @@
+﻿Create table Grade(
+Id int primary key identity(1,1),
+Name varchar(200) not null
+);
+
+Create table StudentDetails(
+Id uniqueidentifier primary key default newsequentialid(),
+Name varchar(200) not null,
+StudentCode varchar(max) not null,
+Dob Date not null,
+IsActive bit not null default 1,
+IsDeleted bit not null default 0,
+CreatedDate datetimeoffset default sysdatetimeoffset(),
+ModifiedDate datetimeoffset null,
+GradeId int references Grade(Id) not null
+);
+alter table StudentDetails drop column IsDeleted
+
+
+
+create table SickLeave(
+Id int primary key identity(1,1),
+StartDate date not null,
+EndDate date not null,
+Reason varchar(max) not null,
+[Status] tinyint not null,
+StudentId uniqueidentifier not null references StudentDetails(Id)
+);
+
+
+create table Hobby(
+Id int primary key identity(1,1),
+Name varchar(200) not null
+)
+create table StudentHobby(
+StudentId UniqueIdentifier not null references StudentDetails(Id),
+HobbyId int not null references Hobby(Id)
+)
+
+insert into Hobby(Name) values('Football'),('Swimming'),('Tennis')
+
+select * from StudentDetails
+
+select * from StudentHobby
+
+select * from SickLeave
