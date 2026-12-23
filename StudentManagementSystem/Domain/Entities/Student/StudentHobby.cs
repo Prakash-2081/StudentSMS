@@ -6,7 +6,7 @@ namespace Domain.Entities.Student
     {
         [ForeignKey(nameof(StudentId))]
         public StudentDetail StudentDetail { get; set; }
-        public int StudentId { get; set;  }
+        public Guid StudentId { get; set;  }
         [ForeignKey(nameof(HobbyId))]
         public Hobby Hobby { get; set; }
         public int HobbyId { get; set; }

@@ -28,7 +28,7 @@ namespace StudentAPI.Testing
                 new StudentReadDTO
                 {
                     Name = "Suvana Khadka",
-                    TotalPresent = "20",
+                    //TotalPresent = "20",
                     Dob = "2003-04-16",
                     CreatedDate = DateTimeOffset.Now.ToString(),
                     ModifiedDate = ""
@@ -78,7 +78,7 @@ namespace StudentAPI.Testing
             var studentData = new StudentCreateDTO
             {
                 Name = "Prakash Khadka",
-                TotalPresent = 20,
+                //TotalPresent = 20,
                 Dob = DateOnly.Parse("2003-04-16"),
             };
             var responseData = ApiResponseConverter.SetSuccess(studentData);

@@ -19,7 +19,13 @@ namespace Application.Services.Implementation
             _studentRespository = studentRespository;
             _cache = cache;
         }
-
+        private static List<StudentHobby> ParseStudentHobbies(List<int> hobbiesId)
+        {
+            return hobbiesId.Select(x => new StudentHobby
+            {
+                HobbyId = x,
+            }).ToList();
+        }
         public async Task<ApiResponse> CreateStudentAsync(StudentCreateDTO dto)
         {
             try
@@ -28,8 +34,11 @@ namespace Application.Services.Implementation
                 {
                     Name = dto.Name,
                     Dob = dto.Dob,
-                    TotalPresent = dto.TotalPresent,
-
+                    GradeId = dto.GradeId,
+                    StudentCode = dto.StudentCode,
+                    Gender = dto.Gender,
+                     CreatedDate=DateTimeOffset.UtcNow,
+                    StudentHobbies = ParseStudentHobbies(dto.HobbyIds)
                 };
                 await _studentRespository.AddAsync(students);
                 return ApiResponseConverter.SetSuccess("Successfully Saved");
@@ -49,8 +58,12 @@ namespace Application.Services.Implementation
 
                 entity.Name = dto.Name;
                 entity.Dob = dto.Dob;
-                entity.TotalPresent = dto.TotalPresent;
+                entity.GradeId = dto.GradeId;
+                entity.StudentCode = dto.StudentCode;                 
                 entity.ModifiedDate = DateTimeOffset.UtcNow;
+                entity.StudentCode = dto.StudentCode;
+                entity.Gender = dto.Gender;
+                entity.StudentHobbies = ParseStudentHobbies(dto.HobbyIds);
 
                 await _studentRespository.UpdateAsync(entity);
                 return ApiResponseConverter.SetSuccess("Successfully Updated");
@@ -76,13 +89,19 @@ namespace Application.Services.Implementation
                     return ApiResponseConverter.SetSuccess(cachedStudents!);
                 }
 
-                var studententities = await _studentRespository.GetAllAsync();
+                var studententities = await _studentRespository.GetAllStudentDetailsAsync();
 
                 var students = studententities.Select(x => new StudentReadDTO
                 {
                     Name = x.Name ?? "-",
-                    Dob = x.Dob.ToString("yyyy-MM-dd") ?? "-",
-                    TotalPresent = x.TotalPresent.ToString() ?? "-",
+                    StudentReadDTORemainDetails = new StudentReadDTORemainDetails
+                    {
+                        Dob = x.Dob.ToString("yyyy-MM-dd") ?? "-",
+                         
+                    },
+                    IsActive = x.IsActive == true ? "Yes" : "No",
+                    StudentCode = x.StudentCode.ToString(),
+                    Grade = x.Grade.Name.ToString(),
                     CreatedDate = x.CreatedDate.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
                     ModifiedDate = x.ModifiedDate?.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
                 }).ToList();
@@ -107,12 +126,19 @@ namespace Application.Services.Implementation
         {
             try
             {
-                var studententities=await _studentRespository.GetByIdAsync(id);
+                var studententities=await _studentRespository.GetStudentDetailsByIdAsync(id);
                 var students = new StudentReadDTO
                 {
                     Name = studententities.Name ?? "-",
-                    Dob = studententities.Dob.ToString("yyyy-MM-dd") ?? "-",
-                    TotalPresent = studententities.TotalPresent.ToString() ?? "-",
+                    StudentReadDTORemainDetails = new StudentReadDTORemainDetails
+                    {
+                         Dob= studententities.Dob.ToString("yyyy-MM-dd") ?? "-",
+                         HobbyIds=studententities.StudentHobbies.Select(x=>x.Hobby.Name.ToString()).ToList()
+                    },
+                    IsActive=studententities.IsActive==true ? "Yes": "No",
+                    Gender= studententities.Gender == true ? "Yes" : "No",
+                    StudentCode=studententities.StudentCode.ToString(),
+                    Grade=studententities.Grade.Name.ToString(),
                     CreatedDate = studententities.CreatedDate.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
                     ModifiedDate = studententities.ModifiedDate?.ToString("yyyy-MM-dd HH:mm tt") ?? "-",
                 };

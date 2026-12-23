@@ -13,16 +13,18 @@ namespace Application.Services.Implementation
     {
         private readonly ISickLeaveRepository _sickLeaveRepository;
         private readonly LeavePeriodSetting _leavePeriodSetting;
-        public SickLeaveService(ISickLeaveRepository sickLeaveRepository, IOptions<LeavePeriodSetting> options)
+        private readonly IStudentRespository _studentRespository;
+        public SickLeaveService(ISickLeaveRepository sickLeaveRepository, IOptions<LeavePeriodSetting> options, IStudentRespository studentRespository)
         {
             _sickLeaveRepository = sickLeaveRepository;
             _leavePeriodSetting = options.Value;
+            _studentRespository = studentRespository;
         }
         public async Task<ApiResponse> CreateSickLeaveAsync(StudentSickLeaveCreateDTO dto)
         {
             try
             {
-                var EarliestAllowedTime =  _leavePeriodSetting.EarliestAllowedTime;
+                var EarliestAllowedTime = _leavePeriodSetting.EarliestAllowedTime;
                 var LastestAllowedTime = _leavePeriodSetting.LatestAllowedTime;
 
                 var nepalTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Asia/Kathmandu");
@@ -33,6 +35,12 @@ namespace Application.Services.Implementation
                 if (currentTime < EarliestAllowedTime || currentTime > LastestAllowedTime)
                 {
                     return ApiResponseConverter.SetFailed($"Try between {EarliestAllowedTime} and {LastestAllowedTime}");
+                }
+                var checkStudentExist = await _studentRespository.GetStudentDetailsByIdAsync(dto.StudentId);
+                if (checkStudentExist == null)
+                {
+
+                return ApiResponseConverter.SetFailed($"Student with {dto.StudentId} doesnot exist");
                 }
                 var entity = new SickLeave
                 {
