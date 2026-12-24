@@ -40,7 +40,7 @@ namespace Application.Services.Implementation
                      CreatedDate=DateTimeOffset.UtcNow,
                     StudentHobbies = ParseStudentHobbies(dto.HobbyIds)
                 };
-                await _studentRespository.AddAsync(students);
+                await _studentRespository.AddStudentDetailsAsync(students);
                 return ApiResponseConverter.SetSuccess("Successfully Saved");
             }
             catch (Exception ex)
@@ -118,7 +118,7 @@ namespace Application.Services.Implementation
             }
             catch (Exception ex)
             {
-                return ApiResponseConverter.SetFailed<StudentReadDTO>(ex.Message);
+                return ApiResponseConverter.SetFailed<StudentReadDTO>("An Error occured while Retrieving Students");
             }
 
         }
@@ -146,7 +146,7 @@ namespace Application.Services.Implementation
             }
             catch(Exception ex)
             {
-                return ApiResponseConverter.SetFailed<StudentReadDTO>(ex.Message);
+                return ApiResponseConverter.SetFailed<StudentReadDTO>("An Error occured while Retrieving Student");
             }
         }
         public async Task<ApiResponse> DeleteStudentAsync(Guid id)
@@ -157,7 +157,7 @@ namespace Application.Services.Implementation
                 {
                     return ApiResponseConverter.SetFailed($"Id cannot be null");
                 }
-                var deleteStudent=await _studentRespository.DeleteAsync(id);
+                var deleteStudent=await _studentRespository.DeleteStudentAsync(id);
 
                 if (!deleteStudent)
                 {
@@ -167,7 +167,19 @@ namespace Application.Services.Implementation
             }
             catch (Exception ex)
             {
-                return ApiResponseConverter.SetFailed(ex.Message);
+                return ApiResponseConverter.SetFailed("An Error occured while Deleting Student");
+            }
+        }
+        public async Task<ApiResponse> GetFilteredStudentsAsync(string? filter)
+        {
+            try
+            {
+                await _studentRespository.GetFilterStudentsAsync(filter);
+                return ApiResponseConverter.SetSuccess($"Student Fetched Successfully");
+            }
+            catch (Exception ex)
+            {
+                return ApiResponseConverter.SetFailed("An Error occured while Filtering Student");
             }
         }
     }

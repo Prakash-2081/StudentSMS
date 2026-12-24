@@ -10,5 +10,6 @@ namespace Application.Interfaces.Student
         Task<ApiResponse> CreateStudentAsync(StudentCreateDTO dto);
         Task<ApiResponse<StudentReadDTO>> GetStudentByIdAsync(Guid id);
         Task<ApiResponse> DeleteStudentAsync(Guid id);
+        Task<ApiResponse> GetFilteredStudentsAsync(string? filter);
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace Domain.Entities.Common
 {
-    public enum ApproveStatus
+    public enum ApproveStatus:byte
     {
         Pending=0,
         Approved=1,

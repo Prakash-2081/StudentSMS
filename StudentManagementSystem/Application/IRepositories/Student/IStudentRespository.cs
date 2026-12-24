@@ -7,5 +7,8 @@ namespace Application.IRepositories.Student
     {
         Task<List<StudentDetail>> GetAllStudentDetailsAsync();
         Task<StudentDetail> GetStudentDetailsByIdAsync(Guid id);
+        Task<List<StudentDetail>> GetFilterStudentsAsync(string? filter);
+        Task<bool> DeleteStudentAsync(Guid id);
+        Task<StudentDetail> AddStudentDetailsAsync(StudentDetail entity);
     }
 }

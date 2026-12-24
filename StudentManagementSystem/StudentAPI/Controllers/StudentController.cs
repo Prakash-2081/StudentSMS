@@ -1,6 +1,6 @@
 ﻿using Application.DTOS.Student;
 using Application.Interfaces.Student;
-using Microsoft.AspNetCore.Http.HttpResults;
+using Application.Services.Common;
 using Microsoft.AspNetCore.Mvc;
 
 namespace StudentAPI.Controllers
@@ -34,19 +34,42 @@ namespace StudentAPI.Controllers
         public async Task<ActionResult> CreateStudent(StudentCreateDTO dto)
         {
            var result = await _StudentService.CreateStudentAsync(dto);
+            if (result.Status == Status.Failed)
+            {
+                return BadRequest(result);
+            }
             return Created();
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateStudent(StudentUpdateDTO dto)
         {
            var result = await _StudentService.UpdateStudentAsync(dto);
-           return NoContent();
+            if (result.Status == Status.Failed)
+            {
+                return BadRequest(result);
+            }
+            return NoContent();
         }
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteStudent(Guid id)
         {
            var result = await _StudentService.DeleteStudentAsync(id);
-           return NoContent();
+            if (result.Status == Status.Failed)
+            {
+                return BadRequest(result);
+            }
+            return NoContent();
+        }
+
+        [HttpGet("SearchStudentDetails")]
+        public async Task<IActionResult>GetFilteredStudent(string? filter)
+        {
+           var result = await _StudentService.GetFilteredStudentsAsync(filter);
+            if (result.Status == Status.Failed)
+            {
+                return BadRequest(result);
+            }
+            return Ok(result);
         }
     }
 }

@@ -15,21 +15,35 @@ namespace Infrastructure.Repositories.Common
         }
         public async Task<T> AddAsync(T entity)
         {
-           await _dbSet.AddAsync(entity);
-           await _context.SaveChangesAsync();
-           return entity;
+            try
+            {
+                await _dbSet.AddAsync(entity);
+                await _context.SaveChangesAsync();
+                return entity;
+            }
+            catch(Exception ex)
+            {
+                throw;
+            }
         }
 
         public async Task<bool> DeleteAsync(Guid id)
         {
-            var entity = await _dbSet.FindAsync(id);
+            try
+            {
+                var entity = await _dbSet.FindAsync(id);
 
-            if (entity == null) 
+                if (entity == null) 
                 return false;
 
-            _dbSet.Remove(entity);
-            await _context.SaveChangesAsync();
-            return true;
+                _dbSet.Remove(entity);
+                await _context.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
 
         public async Task<IEnumerable<T>> GetAllAsync()

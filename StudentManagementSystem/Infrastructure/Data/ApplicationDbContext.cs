@@ -8,28 +8,32 @@ namespace Infrastructure.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
         public DbSet<StudentDetail> StudentDetails { get; set; }
         public DbSet<SickLeave> SickLeave { get; set; }
+        public DbSet<Hobby> Hobby { get; set; }
+        public DbSet<StudentHobby> StudentHobby { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-            modelBuilder.Entity<StudentDetail>(x =>
+            modelBuilder.Entity<StudentDetail>(entity =>
             {
-                x.HasOne(x => x.Grade)
+                entity.HasKey(x => x.Id);
+
+                entity.HasOne(x => x.Grade)
                .WithMany(x => x.StudentDetails)
                .HasForeignKey(x=>x.GradeId)
                .OnDelete(DeleteBehavior.Restrict);
                 
             });
 
-            modelBuilder.Entity<StudentHobby>(x =>
+            modelBuilder.Entity<StudentHobby>(entity =>
             {
-                x.HasKey(x => new { x.StudentId, x.HobbyId });
+                entity.HasKey(x => new { x.StudentId, x.HobbyId });
 
-                x.HasOne(x => x.Hobby)
+                entity.HasOne(x => x.Hobby)
                .WithMany(x => x.StudentHobbies)
                .HasForeignKey(x=>x.HobbyId)
                .OnDelete(DeleteBehavior.Restrict);
 
-                x.HasOne(x => x.StudentDetail)
+                entity.HasOne(x => x.StudentDetail)
                .WithMany(x => x.StudentHobbies)
                .HasForeignKey(x=>x.StudentId)
                .OnDelete(DeleteBehavior.Restrict);
